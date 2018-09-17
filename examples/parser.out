@@ -1,102 +1,99 @@
 Grammar:
 
 Rule 0     S' -> ans
-Rule 1     ans -> SEV sev
-Rule 2     ans -> name exposures layers sev_term freq
+Rule 1     ans -> SEV name sev
+Rule 2     ans -> name exposures layers SEV sev freq
 Rule 3     ans -> name builtin_aggregate
 Rule 4     freq -> <empty>
 Rule 5     freq -> POISSON
 Rule 6     freq -> FIXED
 Rule 7     freq -> MIXED ids numbers
 Rule 8     freq -> MIXED ids numbers numbers
-Rule 9     sev_term -> ON sev
-Rule 10    sev -> builtinids
-Rule 11    sev -> ids numbers numbers weights xps
-Rule 12    sev -> ids numbers weights
-Rule 13    sev -> ids numbers CV numbers weights
-Rule 14    sev -> numbers TIMES sev  [precedence=left, level=2]
-Rule 15    sev -> sev MINUS numbers  [precedence=left, level=1]
-Rule 16    sev -> sev PLUS numbers  [precedence=left, level=1]
-Rule 17    xps -> <empty>
-Rule 18    xps -> XPS numbers numbers
-Rule 19    weights -> <empty>
-Rule 20    weights -> WEIGHTS numbers
-Rule 21    layers -> <empty>
-Rule 22    layers -> numbers XS numbers
-Rule 23    exposures -> numbers PREMIUM AT numbers
-Rule 24    exposures -> numbers PREMIUM AT numbers LR
-Rule 25    exposures -> numbers LOSS
-Rule 26    exposures -> numbers CLAIMS
-Rule 27    builtinids -> BUILTINID
-Rule 28    builtinids -> [ builtinidl ]
-Rule 29    builtinidl -> BUILTINID
-Rule 30    builtinidl -> builtinidl BUILTINID
-Rule 31    ids -> ID
-Rule 32    ids -> [ idl ]
-Rule 33    idl -> ID
-Rule 34    idl -> idl ID
-Rule 35    numbers -> NUMBER
-Rule 36    numbers -> [ numberl ]
-Rule 37    numberl -> NUMBER
-Rule 38    numberl -> numberl NUMBER
-Rule 39    builtin_aggregate -> BUILTINID
-Rule 40    builtin_aggregate -> NUMBER TIMES BUILTINID
-Rule 41    builtin_aggregate -> BUILTINID TIMES NUMBER
-Rule 42    name -> ID
+Rule 9     sev -> builtinids
+Rule 10    sev -> ids numbers numbers weights xps
+Rule 11    sev -> ids numbers weights
+Rule 12    sev -> ids numbers CV numbers weights
+Rule 13    sev -> numbers TIMES sev  [precedence=left, level=2]
+Rule 14    sev -> sev MINUS numbers  [precedence=left, level=1]
+Rule 15    sev -> sev PLUS numbers  [precedence=left, level=1]
+Rule 16    xps -> <empty>
+Rule 17    xps -> XPS numbers numbers
+Rule 18    weights -> <empty>
+Rule 19    weights -> WEIGHTS numbers
+Rule 20    layers -> <empty>
+Rule 21    layers -> numbers XS numbers
+Rule 22    exposures -> numbers PREMIUM AT numbers
+Rule 23    exposures -> numbers PREMIUM AT numbers LR
+Rule 24    exposures -> numbers LOSS
+Rule 25    exposures -> numbers CLAIMS
+Rule 26    builtinids -> BUILTINID
+Rule 27    builtinids -> [ builtinidl ]
+Rule 28    builtinidl -> BUILTINID
+Rule 29    builtinidl -> builtinidl BUILTINID
+Rule 30    ids -> ID
+Rule 31    ids -> [ idl ]
+Rule 32    idl -> ID
+Rule 33    idl -> idl ID
+Rule 34    numbers -> NUMBER
+Rule 35    numbers -> [ numberl ]
+Rule 36    numberl -> NUMBER
+Rule 37    numberl -> numberl NUMBER
+Rule 38    builtin_aggregate -> BUILTINID
+Rule 39    builtin_aggregate -> NUMBER TIMES BUILTINID
+Rule 40    builtin_aggregate -> BUILTINID TIMES NUMBER
+Rule 41    name -> ID
 
 Terminals, with rules where they appear:
 
-AT                   : 23 24
-BUILTINID            : 27 29 30 39 40 41
-CLAIMS               : 26
-CV                   : 13
+AT                   : 22 23
+BUILTINID            : 26 28 29 38 39 40
+CLAIMS               : 25
+CV                   : 12
 FIXED                : 6
-ID                   : 31 33 34 42
-LOSS                 : 25
-LR                   : 24
-MINUS                : 15
+ID                   : 30 32 33 41
+LOSS                 : 24
+LR                   : 23
+MINUS                : 14
 MIXED                : 7 8
-NUMBER               : 35 37 38 40 41
-ON                   : 9
-PLUS                 : 16
+NUMBER               : 34 36 37 39 40
+PLUS                 : 15
 POISSON              : 5
-PREMIUM              : 23 24
-SEV                  : 1
-TIMES                : 14 40 41
-WEIGHTS              : 20
-XPS                  : 18
-XS                   : 22
-[                    : 28 32 36
-]                    : 28 32 36
+PREMIUM              : 22 23
+SEV                  : 1 2
+TIMES                : 13 39 40
+WEIGHTS              : 19
+XPS                  : 17
+XS                   : 21
+[                    : 27 31 35
+]                    : 27 31 35
 error                : 
 
 Nonterminals, with rules where they appear:
 
 ans                  : 0
 builtin_aggregate    : 3
-builtinidl           : 28 30
-builtinids           : 10
+builtinidl           : 27 29
+builtinids           : 9
 exposures            : 2
 freq                 : 2
-idl                  : 32 34
-ids                  : 7 8 11 12 13
+idl                  : 31 33
+ids                  : 7 8 10 11 12
 layers               : 2
-name                 : 2 3
-numberl              : 36 38
-numbers              : 7 8 8 11 11 12 13 13 14 15 16 18 18 20 22 22 23 23 24 24 25 26
-sev                  : 1 9 14 15 16
-sev_term             : 2
-weights              : 11 12 13
-xps                  : 11
+name                 : 1 2 3
+numberl              : 35 37
+numbers              : 7 8 8 10 10 11 12 12 13 14 15 17 17 19 21 21 22 22 23 23 24 25
+sev                  : 1 2 13 14 15
+weights              : 10 11 12
+xps                  : 10
 
 
 state 0
 
     (0) S' -> . ans
-    (1) ans -> . SEV sev
-    (2) ans -> . name exposures layers sev_term freq
+    (1) ans -> . SEV name sev
+    (2) ans -> . name exposures layers SEV sev freq
     (3) ans -> . name builtin_aggregate
-    (42) name -> . ID
+    (41) name -> . ID
     SEV             shift and go to state 2
     ID              shift and go to state 4
 
@@ -110,761 +107,759 @@ state 1
 
 state 2
 
-    (1) ans -> SEV . sev
-    (10) sev -> . builtinids
-    (11) sev -> . ids numbers numbers weights xps
-    (12) sev -> . ids numbers weights
-    (13) sev -> . ids numbers CV numbers weights
-    (14) sev -> . numbers TIMES sev
-    (15) sev -> . sev MINUS numbers
-    (16) sev -> . sev PLUS numbers
-    (27) builtinids -> . BUILTINID
-    (28) builtinids -> . [ builtinidl ]
-    (31) ids -> . ID
-    (32) ids -> . [ idl ]
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    BUILTINID       shift and go to state 9
-    [               shift and go to state 10
-    ID              shift and go to state 11
-    NUMBER          shift and go to state 12
+    (1) ans -> SEV . name sev
+    (41) name -> . ID
+    ID              shift and go to state 4
 
-    sev                            shift and go to state 5
-    builtinids                     shift and go to state 6
-    ids                            shift and go to state 7
-    numbers                        shift and go to state 8
+    name                           shift and go to state 5
 
 state 3
 
-    (2) ans -> name . exposures layers sev_term freq
+    (2) ans -> name . exposures layers SEV sev freq
     (3) ans -> name . builtin_aggregate
-    (23) exposures -> . numbers PREMIUM AT numbers
-    (24) exposures -> . numbers PREMIUM AT numbers LR
-    (25) exposures -> . numbers LOSS
-    (26) exposures -> . numbers CLAIMS
-    (39) builtin_aggregate -> . BUILTINID
-    (40) builtin_aggregate -> . NUMBER TIMES BUILTINID
-    (41) builtin_aggregate -> . BUILTINID TIMES NUMBER
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    BUILTINID       shift and go to state 16
-    NUMBER          shift and go to state 17
-    [               shift and go to state 18
+    (22) exposures -> . numbers PREMIUM AT numbers
+    (23) exposures -> . numbers PREMIUM AT numbers LR
+    (24) exposures -> . numbers LOSS
+    (25) exposures -> . numbers CLAIMS
+    (38) builtin_aggregate -> . BUILTINID
+    (39) builtin_aggregate -> . NUMBER TIMES BUILTINID
+    (40) builtin_aggregate -> . BUILTINID TIMES NUMBER
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    BUILTINID       shift and go to state 9
+    NUMBER          shift and go to state 10
+    [               shift and go to state 11
 
-    exposures                      shift and go to state 13
-    builtin_aggregate              shift and go to state 14
-    numbers                        shift and go to state 15
+    exposures                      shift and go to state 6
+    builtin_aggregate              shift and go to state 7
+    numbers                        shift and go to state 8
 
 state 4
 
-    (42) name -> ID .
-    BUILTINID       reduce using rule 42 (name -> ID .)
-    NUMBER          reduce using rule 42 (name -> ID .)
-    [               reduce using rule 42 (name -> ID .)
+    (41) name -> ID .
+    BUILTINID       reduce using rule 41 (name -> ID .)
+    NUMBER          reduce using rule 41 (name -> ID .)
+    [               reduce using rule 41 (name -> ID .)
+    ID              reduce using rule 41 (name -> ID .)
 
 
 state 5
 
-    (1) ans -> SEV sev .
-    (15) sev -> sev . MINUS numbers
-    (16) sev -> sev . PLUS numbers
-    $end            reduce using rule 1 (ans -> SEV sev .)
-    MINUS           shift and go to state 19
-    PLUS            shift and go to state 20
+    (1) ans -> SEV name . sev
+    (9) sev -> . builtinids
+    (10) sev -> . ids numbers numbers weights xps
+    (11) sev -> . ids numbers weights
+    (12) sev -> . ids numbers CV numbers weights
+    (13) sev -> . numbers TIMES sev
+    (14) sev -> . sev MINUS numbers
+    (15) sev -> . sev PLUS numbers
+    (26) builtinids -> . BUILTINID
+    (27) builtinids -> . [ builtinidl ]
+    (30) ids -> . ID
+    (31) ids -> . [ idl ]
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    BUILTINID       shift and go to state 16
+    [               shift and go to state 17
+    ID              shift and go to state 18
+    NUMBER          shift and go to state 19
 
+    sev                            shift and go to state 12
+    builtinids                     shift and go to state 13
+    ids                            shift and go to state 14
+    numbers                        shift and go to state 15
 
 state 6
 
-    (10) sev -> builtinids .
-    MINUS           reduce using rule 10 (sev -> builtinids .)
-    PLUS            reduce using rule 10 (sev -> builtinids .)
-    $end            reduce using rule 10 (sev -> builtinids .)
-    POISSON         reduce using rule 10 (sev -> builtinids .)
-    FIXED           reduce using rule 10 (sev -> builtinids .)
-    MIXED           reduce using rule 10 (sev -> builtinids .)
+    (2) ans -> name exposures . layers SEV sev freq
+    (20) layers -> .
+    (21) layers -> . numbers XS numbers
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    SEV             reduce using rule 20 (layers -> .)
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
-
-state 7
-
-    (11) sev -> ids . numbers numbers weights xps
-    (12) sev -> ids . numbers weights
-    (13) sev -> ids . numbers CV numbers weights
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
-
+    layers                         shift and go to state 20
     numbers                        shift and go to state 21
 
-state 8
-
-    (14) sev -> numbers . TIMES sev
-    TIMES           shift and go to state 22
-
-
-state 9
-
-    (27) builtinids -> BUILTINID .
-    MINUS           reduce using rule 27 (builtinids -> BUILTINID .)
-    PLUS            reduce using rule 27 (builtinids -> BUILTINID .)
-    $end            reduce using rule 27 (builtinids -> BUILTINID .)
-    POISSON         reduce using rule 27 (builtinids -> BUILTINID .)
-    FIXED           reduce using rule 27 (builtinids -> BUILTINID .)
-    MIXED           reduce using rule 27 (builtinids -> BUILTINID .)
-
-
-state 10
-
-    (28) builtinids -> [ . builtinidl ]
-    (32) ids -> [ . idl ]
-    (36) numbers -> [ . numberl ]
-    (29) builtinidl -> . BUILTINID
-    (30) builtinidl -> . builtinidl BUILTINID
-    (33) idl -> . ID
-    (34) idl -> . idl ID
-    (37) numberl -> . NUMBER
-    (38) numberl -> . numberl NUMBER
-    BUILTINID       shift and go to state 26
-    ID              shift and go to state 27
-    NUMBER          shift and go to state 28
-
-    builtinidl                     shift and go to state 23
-    idl                            shift and go to state 24
-    numberl                        shift and go to state 25
-
-state 11
-
-    (31) ids -> ID .
-    NUMBER          reduce using rule 31 (ids -> ID .)
-    [               reduce using rule 31 (ids -> ID .)
-
-
-state 12
-
-    (35) numbers -> NUMBER .
-    TIMES           reduce using rule 35 (numbers -> NUMBER .)
-    CV              reduce using rule 35 (numbers -> NUMBER .)
-    NUMBER          reduce using rule 35 (numbers -> NUMBER .)
-    [               reduce using rule 35 (numbers -> NUMBER .)
-    WEIGHTS         reduce using rule 35 (numbers -> NUMBER .)
-    MINUS           reduce using rule 35 (numbers -> NUMBER .)
-    PLUS            reduce using rule 35 (numbers -> NUMBER .)
-    $end            reduce using rule 35 (numbers -> NUMBER .)
-    POISSON         reduce using rule 35 (numbers -> NUMBER .)
-    FIXED           reduce using rule 35 (numbers -> NUMBER .)
-    MIXED           reduce using rule 35 (numbers -> NUMBER .)
-    XS              reduce using rule 35 (numbers -> NUMBER .)
-    XPS             reduce using rule 35 (numbers -> NUMBER .)
-    ON              reduce using rule 35 (numbers -> NUMBER .)
-    LR              reduce using rule 35 (numbers -> NUMBER .)
-
-
-state 13
-
-    (2) ans -> name exposures . layers sev_term freq
-    (21) layers -> .
-    (22) layers -> . numbers XS numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    ON              reduce using rule 21 (layers -> .)
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
-
-    layers                         shift and go to state 29
-    numbers                        shift and go to state 30
-
-state 14
+state 7
 
     (3) ans -> name builtin_aggregate .
     $end            reduce using rule 3 (ans -> name builtin_aggregate .)
 
 
+state 8
+
+    (22) exposures -> numbers . PREMIUM AT numbers
+    (23) exposures -> numbers . PREMIUM AT numbers LR
+    (24) exposures -> numbers . LOSS
+    (25) exposures -> numbers . CLAIMS
+    PREMIUM         shift and go to state 22
+    LOSS            shift and go to state 23
+    CLAIMS          shift and go to state 24
+
+
+state 9
+
+    (38) builtin_aggregate -> BUILTINID .
+    (40) builtin_aggregate -> BUILTINID . TIMES NUMBER
+    $end            reduce using rule 38 (builtin_aggregate -> BUILTINID .)
+    TIMES           shift and go to state 25
+
+
+state 10
+
+    (39) builtin_aggregate -> NUMBER . TIMES BUILTINID
+    (34) numbers -> NUMBER .
+    TIMES           shift and go to state 26
+    PREMIUM         reduce using rule 34 (numbers -> NUMBER .)
+    LOSS            reduce using rule 34 (numbers -> NUMBER .)
+    CLAIMS          reduce using rule 34 (numbers -> NUMBER .)
+
+
+state 11
+
+    (35) numbers -> [ . numberl ]
+    (36) numberl -> . NUMBER
+    (37) numberl -> . numberl NUMBER
+    NUMBER          shift and go to state 28
+
+    numberl                        shift and go to state 27
+
+state 12
+
+    (1) ans -> SEV name sev .
+    (14) sev -> sev . MINUS numbers
+    (15) sev -> sev . PLUS numbers
+    $end            reduce using rule 1 (ans -> SEV name sev .)
+    MINUS           shift and go to state 29
+    PLUS            shift and go to state 30
+
+
+state 13
+
+    (9) sev -> builtinids .
+    MINUS           reduce using rule 9 (sev -> builtinids .)
+    PLUS            reduce using rule 9 (sev -> builtinids .)
+    $end            reduce using rule 9 (sev -> builtinids .)
+    POISSON         reduce using rule 9 (sev -> builtinids .)
+    FIXED           reduce using rule 9 (sev -> builtinids .)
+    MIXED           reduce using rule 9 (sev -> builtinids .)
+
+
+state 14
+
+    (10) sev -> ids . numbers numbers weights xps
+    (11) sev -> ids . numbers weights
+    (12) sev -> ids . numbers CV numbers weights
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
+
+    numbers                        shift and go to state 31
+
 state 15
 
-    (23) exposures -> numbers . PREMIUM AT numbers
-    (24) exposures -> numbers . PREMIUM AT numbers LR
-    (25) exposures -> numbers . LOSS
-    (26) exposures -> numbers . CLAIMS
-    PREMIUM         shift and go to state 31
-    LOSS            shift and go to state 32
-    CLAIMS          shift and go to state 33
+    (13) sev -> numbers . TIMES sev
+    TIMES           shift and go to state 32
 
 
 state 16
 
-    (39) builtin_aggregate -> BUILTINID .
-    (41) builtin_aggregate -> BUILTINID . TIMES NUMBER
-    $end            reduce using rule 39 (builtin_aggregate -> BUILTINID .)
-    TIMES           shift and go to state 34
+    (26) builtinids -> BUILTINID .
+    MINUS           reduce using rule 26 (builtinids -> BUILTINID .)
+    PLUS            reduce using rule 26 (builtinids -> BUILTINID .)
+    $end            reduce using rule 26 (builtinids -> BUILTINID .)
+    POISSON         reduce using rule 26 (builtinids -> BUILTINID .)
+    FIXED           reduce using rule 26 (builtinids -> BUILTINID .)
+    MIXED           reduce using rule 26 (builtinids -> BUILTINID .)
 
 
 state 17
 
-    (40) builtin_aggregate -> NUMBER . TIMES BUILTINID
-    (35) numbers -> NUMBER .
-    TIMES           shift and go to state 35
-    PREMIUM         reduce using rule 35 (numbers -> NUMBER .)
-    LOSS            reduce using rule 35 (numbers -> NUMBER .)
-    CLAIMS          reduce using rule 35 (numbers -> NUMBER .)
+    (27) builtinids -> [ . builtinidl ]
+    (31) ids -> [ . idl ]
+    (35) numbers -> [ . numberl ]
+    (28) builtinidl -> . BUILTINID
+    (29) builtinidl -> . builtinidl BUILTINID
+    (32) idl -> . ID
+    (33) idl -> . idl ID
+    (36) numberl -> . NUMBER
+    (37) numberl -> . numberl NUMBER
+    BUILTINID       shift and go to state 35
+    ID              shift and go to state 36
+    NUMBER          shift and go to state 28
 
+    builtinidl                     shift and go to state 33
+    idl                            shift and go to state 34
+    numberl                        shift and go to state 27
 
 state 18
 
-    (36) numbers -> [ . numberl ]
-    (37) numberl -> . NUMBER
-    (38) numberl -> . numberl NUMBER
-    NUMBER          shift and go to state 28
+    (30) ids -> ID .
+    NUMBER          reduce using rule 30 (ids -> ID .)
+    [               reduce using rule 30 (ids -> ID .)
 
-    numberl                        shift and go to state 25
 
 state 19
 
-    (15) sev -> sev MINUS . numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
+    (34) numbers -> NUMBER .
+    TIMES           reduce using rule 34 (numbers -> NUMBER .)
+    XS              reduce using rule 34 (numbers -> NUMBER .)
+    CV              reduce using rule 34 (numbers -> NUMBER .)
+    NUMBER          reduce using rule 34 (numbers -> NUMBER .)
+    [               reduce using rule 34 (numbers -> NUMBER .)
+    WEIGHTS         reduce using rule 34 (numbers -> NUMBER .)
+    MINUS           reduce using rule 34 (numbers -> NUMBER .)
+    PLUS            reduce using rule 34 (numbers -> NUMBER .)
+    $end            reduce using rule 34 (numbers -> NUMBER .)
+    POISSON         reduce using rule 34 (numbers -> NUMBER .)
+    FIXED           reduce using rule 34 (numbers -> NUMBER .)
+    MIXED           reduce using rule 34 (numbers -> NUMBER .)
+    XPS             reduce using rule 34 (numbers -> NUMBER .)
+    SEV             reduce using rule 34 (numbers -> NUMBER .)
+    LR              reduce using rule 34 (numbers -> NUMBER .)
 
-    numbers                        shift and go to state 36
 
 state 20
 
-    (16) sev -> sev PLUS . numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
+    (2) ans -> name exposures layers . SEV sev freq
+    SEV             shift and go to state 37
 
-    numbers                        shift and go to state 37
 
 state 21
 
-    (11) sev -> ids numbers . numbers weights xps
-    (12) sev -> ids numbers . weights
-    (13) sev -> ids numbers . CV numbers weights
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    (19) weights -> .
-    (20) weights -> . WEIGHTS numbers
-    CV              shift and go to state 40
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
-    MINUS           reduce using rule 19 (weights -> .)
-    PLUS            reduce using rule 19 (weights -> .)
-    $end            reduce using rule 19 (weights -> .)
-    POISSON         reduce using rule 19 (weights -> .)
-    FIXED           reduce using rule 19 (weights -> .)
-    MIXED           reduce using rule 19 (weights -> .)
-    WEIGHTS         shift and go to state 41
+    (21) layers -> numbers . XS numbers
+    XS              shift and go to state 38
 
-    numbers                        shift and go to state 38
-    weights                        shift and go to state 39
 
 state 22
 
-    (14) sev -> numbers TIMES . sev
-    (10) sev -> . builtinids
-    (11) sev -> . ids numbers numbers weights xps
-    (12) sev -> . ids numbers weights
-    (13) sev -> . ids numbers CV numbers weights
-    (14) sev -> . numbers TIMES sev
-    (15) sev -> . sev MINUS numbers
-    (16) sev -> . sev PLUS numbers
-    (27) builtinids -> . BUILTINID
-    (28) builtinids -> . [ builtinidl ]
-    (31) ids -> . ID
-    (32) ids -> . [ idl ]
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    BUILTINID       shift and go to state 9
-    [               shift and go to state 10
-    ID              shift and go to state 11
-    NUMBER          shift and go to state 12
+    (22) exposures -> numbers PREMIUM . AT numbers
+    (23) exposures -> numbers PREMIUM . AT numbers LR
+    AT              shift and go to state 39
 
-    numbers                        shift and go to state 8
-    sev                            shift and go to state 42
-    builtinids                     shift and go to state 6
-    ids                            shift and go to state 7
 
 state 23
 
-    (28) builtinids -> [ builtinidl . ]
-    (30) builtinidl -> builtinidl . BUILTINID
-    ]               shift and go to state 43
-    BUILTINID       shift and go to state 44
+    (24) exposures -> numbers LOSS .
+    NUMBER          reduce using rule 24 (exposures -> numbers LOSS .)
+    [               reduce using rule 24 (exposures -> numbers LOSS .)
+    SEV             reduce using rule 24 (exposures -> numbers LOSS .)
 
 
 state 24
 
-    (32) ids -> [ idl . ]
-    (34) idl -> idl . ID
-    ]               shift and go to state 45
-    ID              shift and go to state 46
+    (25) exposures -> numbers CLAIMS .
+    NUMBER          reduce using rule 25 (exposures -> numbers CLAIMS .)
+    [               reduce using rule 25 (exposures -> numbers CLAIMS .)
+    SEV             reduce using rule 25 (exposures -> numbers CLAIMS .)
 
 
 state 25
 
-    (36) numbers -> [ numberl . ]
-    (38) numberl -> numberl . NUMBER
-    ]               shift and go to state 47
-    NUMBER          shift and go to state 48
+    (40) builtin_aggregate -> BUILTINID TIMES . NUMBER
+    NUMBER          shift and go to state 40
 
 
 state 26
 
-    (29) builtinidl -> BUILTINID .
-    ]               reduce using rule 29 (builtinidl -> BUILTINID .)
-    BUILTINID       reduce using rule 29 (builtinidl -> BUILTINID .)
+    (39) builtin_aggregate -> NUMBER TIMES . BUILTINID
+    BUILTINID       shift and go to state 41
 
 
 state 27
 
-    (33) idl -> ID .
-    ]               reduce using rule 33 (idl -> ID .)
-    ID              reduce using rule 33 (idl -> ID .)
+    (35) numbers -> [ numberl . ]
+    (37) numberl -> numberl . NUMBER
+    ]               shift and go to state 42
+    NUMBER          shift and go to state 43
 
 
 state 28
 
-    (37) numberl -> NUMBER .
-    ]               reduce using rule 37 (numberl -> NUMBER .)
-    NUMBER          reduce using rule 37 (numberl -> NUMBER .)
+    (36) numberl -> NUMBER .
+    ]               reduce using rule 36 (numberl -> NUMBER .)
+    NUMBER          reduce using rule 36 (numberl -> NUMBER .)
 
 
 state 29
 
-    (2) ans -> name exposures layers . sev_term freq
-    (9) sev_term -> . ON sev
-    ON              shift and go to state 50
+    (14) sev -> sev MINUS . numbers
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
-    sev_term                       shift and go to state 49
+    numbers                        shift and go to state 44
 
 state 30
 
-    (22) layers -> numbers . XS numbers
-    XS              shift and go to state 51
+    (15) sev -> sev PLUS . numbers
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
+    numbers                        shift and go to state 45
 
 state 31
 
-    (23) exposures -> numbers PREMIUM . AT numbers
-    (24) exposures -> numbers PREMIUM . AT numbers LR
-    AT              shift and go to state 52
+    (10) sev -> ids numbers . numbers weights xps
+    (11) sev -> ids numbers . weights
+    (12) sev -> ids numbers . CV numbers weights
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    (18) weights -> .
+    (19) weights -> . WEIGHTS numbers
+    CV              shift and go to state 48
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
+    MINUS           reduce using rule 18 (weights -> .)
+    PLUS            reduce using rule 18 (weights -> .)
+    $end            reduce using rule 18 (weights -> .)
+    POISSON         reduce using rule 18 (weights -> .)
+    FIXED           reduce using rule 18 (weights -> .)
+    MIXED           reduce using rule 18 (weights -> .)
+    WEIGHTS         shift and go to state 49
 
+    numbers                        shift and go to state 46
+    weights                        shift and go to state 47
 
 state 32
 
-    (25) exposures -> numbers LOSS .
-    NUMBER          reduce using rule 25 (exposures -> numbers LOSS .)
-    [               reduce using rule 25 (exposures -> numbers LOSS .)
-    ON              reduce using rule 25 (exposures -> numbers LOSS .)
+    (13) sev -> numbers TIMES . sev
+    (9) sev -> . builtinids
+    (10) sev -> . ids numbers numbers weights xps
+    (11) sev -> . ids numbers weights
+    (12) sev -> . ids numbers CV numbers weights
+    (13) sev -> . numbers TIMES sev
+    (14) sev -> . sev MINUS numbers
+    (15) sev -> . sev PLUS numbers
+    (26) builtinids -> . BUILTINID
+    (27) builtinids -> . [ builtinidl ]
+    (30) ids -> . ID
+    (31) ids -> . [ idl ]
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    BUILTINID       shift and go to state 16
+    [               shift and go to state 17
+    ID              shift and go to state 18
+    NUMBER          shift and go to state 19
 
+    numbers                        shift and go to state 15
+    sev                            shift and go to state 50
+    builtinids                     shift and go to state 13
+    ids                            shift and go to state 14
 
 state 33
 
-    (26) exposures -> numbers CLAIMS .
-    NUMBER          reduce using rule 26 (exposures -> numbers CLAIMS .)
-    [               reduce using rule 26 (exposures -> numbers CLAIMS .)
-    ON              reduce using rule 26 (exposures -> numbers CLAIMS .)
+    (27) builtinids -> [ builtinidl . ]
+    (29) builtinidl -> builtinidl . BUILTINID
+    ]               shift and go to state 51
+    BUILTINID       shift and go to state 52
 
 
 state 34
 
-    (41) builtin_aggregate -> BUILTINID TIMES . NUMBER
-    NUMBER          shift and go to state 53
+    (31) ids -> [ idl . ]
+    (33) idl -> idl . ID
+    ]               shift and go to state 53
+    ID              shift and go to state 54
 
 
 state 35
 
-    (40) builtin_aggregate -> NUMBER TIMES . BUILTINID
-    BUILTINID       shift and go to state 54
+    (28) builtinidl -> BUILTINID .
+    ]               reduce using rule 28 (builtinidl -> BUILTINID .)
+    BUILTINID       reduce using rule 28 (builtinidl -> BUILTINID .)
 
 
 state 36
 
-    (15) sev -> sev MINUS numbers .
-    MINUS           reduce using rule 15 (sev -> sev MINUS numbers .)
-    PLUS            reduce using rule 15 (sev -> sev MINUS numbers .)
-    $end            reduce using rule 15 (sev -> sev MINUS numbers .)
-    POISSON         reduce using rule 15 (sev -> sev MINUS numbers .)
-    FIXED           reduce using rule 15 (sev -> sev MINUS numbers .)
-    MIXED           reduce using rule 15 (sev -> sev MINUS numbers .)
+    (32) idl -> ID .
+    ]               reduce using rule 32 (idl -> ID .)
+    ID              reduce using rule 32 (idl -> ID .)
 
 
 state 37
 
-    (16) sev -> sev PLUS numbers .
-    MINUS           reduce using rule 16 (sev -> sev PLUS numbers .)
-    PLUS            reduce using rule 16 (sev -> sev PLUS numbers .)
-    $end            reduce using rule 16 (sev -> sev PLUS numbers .)
-    POISSON         reduce using rule 16 (sev -> sev PLUS numbers .)
-    FIXED           reduce using rule 16 (sev -> sev PLUS numbers .)
-    MIXED           reduce using rule 16 (sev -> sev PLUS numbers .)
+    (2) ans -> name exposures layers SEV . sev freq
+    (9) sev -> . builtinids
+    (10) sev -> . ids numbers numbers weights xps
+    (11) sev -> . ids numbers weights
+    (12) sev -> . ids numbers CV numbers weights
+    (13) sev -> . numbers TIMES sev
+    (14) sev -> . sev MINUS numbers
+    (15) sev -> . sev PLUS numbers
+    (26) builtinids -> . BUILTINID
+    (27) builtinids -> . [ builtinidl ]
+    (30) ids -> . ID
+    (31) ids -> . [ idl ]
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    BUILTINID       shift and go to state 16
+    [               shift and go to state 17
+    ID              shift and go to state 18
+    NUMBER          shift and go to state 19
 
+    sev                            shift and go to state 55
+    builtinids                     shift and go to state 13
+    ids                            shift and go to state 14
+    numbers                        shift and go to state 15
 
 state 38
 
-    (11) sev -> ids numbers numbers . weights xps
-    (19) weights -> .
-    (20) weights -> . WEIGHTS numbers
-    XPS             reduce using rule 19 (weights -> .)
-    MINUS           reduce using rule 19 (weights -> .)
-    PLUS            reduce using rule 19 (weights -> .)
-    $end            reduce using rule 19 (weights -> .)
-    POISSON         reduce using rule 19 (weights -> .)
-    FIXED           reduce using rule 19 (weights -> .)
-    MIXED           reduce using rule 19 (weights -> .)
-    WEIGHTS         shift and go to state 41
-
-    weights                        shift and go to state 55
-
-state 39
-
-    (12) sev -> ids numbers weights .
-    MINUS           reduce using rule 12 (sev -> ids numbers weights .)
-    PLUS            reduce using rule 12 (sev -> ids numbers weights .)
-    $end            reduce using rule 12 (sev -> ids numbers weights .)
-    POISSON         reduce using rule 12 (sev -> ids numbers weights .)
-    FIXED           reduce using rule 12 (sev -> ids numbers weights .)
-    MIXED           reduce using rule 12 (sev -> ids numbers weights .)
-
-
-state 40
-
-    (13) sev -> ids numbers CV . numbers weights
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
+    (21) layers -> numbers XS . numbers
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
     numbers                        shift and go to state 56
 
-state 41
+state 39
 
-    (20) weights -> WEIGHTS . numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
+    (22) exposures -> numbers PREMIUM AT . numbers
+    (23) exposures -> numbers PREMIUM AT . numbers LR
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
     numbers                        shift and go to state 57
 
+state 40
+
+    (40) builtin_aggregate -> BUILTINID TIMES NUMBER .
+    $end            reduce using rule 40 (builtin_aggregate -> BUILTINID TIMES NUMBER .)
+
+
+state 41
+
+    (39) builtin_aggregate -> NUMBER TIMES BUILTINID .
+    $end            reduce using rule 39 (builtin_aggregate -> NUMBER TIMES BUILTINID .)
+
+
 state 42
 
-    (14) sev -> numbers TIMES sev .
-    (15) sev -> sev . MINUS numbers
-    (16) sev -> sev . PLUS numbers
-    MINUS           reduce using rule 14 (sev -> numbers TIMES sev .)
-    PLUS            reduce using rule 14 (sev -> numbers TIMES sev .)
-    $end            reduce using rule 14 (sev -> numbers TIMES sev .)
-    POISSON         reduce using rule 14 (sev -> numbers TIMES sev .)
-    FIXED           reduce using rule 14 (sev -> numbers TIMES sev .)
-    MIXED           reduce using rule 14 (sev -> numbers TIMES sev .)
+    (35) numbers -> [ numberl ] .
+    PREMIUM         reduce using rule 35 (numbers -> [ numberl ] .)
+    LOSS            reduce using rule 35 (numbers -> [ numberl ] .)
+    CLAIMS          reduce using rule 35 (numbers -> [ numberl ] .)
+    TIMES           reduce using rule 35 (numbers -> [ numberl ] .)
+    XS              reduce using rule 35 (numbers -> [ numberl ] .)
+    CV              reduce using rule 35 (numbers -> [ numberl ] .)
+    NUMBER          reduce using rule 35 (numbers -> [ numberl ] .)
+    [               reduce using rule 35 (numbers -> [ numberl ] .)
+    WEIGHTS         reduce using rule 35 (numbers -> [ numberl ] .)
+    MINUS           reduce using rule 35 (numbers -> [ numberl ] .)
+    PLUS            reduce using rule 35 (numbers -> [ numberl ] .)
+    $end            reduce using rule 35 (numbers -> [ numberl ] .)
+    POISSON         reduce using rule 35 (numbers -> [ numberl ] .)
+    FIXED           reduce using rule 35 (numbers -> [ numberl ] .)
+    MIXED           reduce using rule 35 (numbers -> [ numberl ] .)
+    XPS             reduce using rule 35 (numbers -> [ numberl ] .)
+    SEV             reduce using rule 35 (numbers -> [ numberl ] .)
+    LR              reduce using rule 35 (numbers -> [ numberl ] .)
 
 
 state 43
 
-    (28) builtinids -> [ builtinidl ] .
-    MINUS           reduce using rule 28 (builtinids -> [ builtinidl ] .)
-    PLUS            reduce using rule 28 (builtinids -> [ builtinidl ] .)
-    $end            reduce using rule 28 (builtinids -> [ builtinidl ] .)
-    POISSON         reduce using rule 28 (builtinids -> [ builtinidl ] .)
-    FIXED           reduce using rule 28 (builtinids -> [ builtinidl ] .)
-    MIXED           reduce using rule 28 (builtinids -> [ builtinidl ] .)
+    (37) numberl -> numberl NUMBER .
+    ]               reduce using rule 37 (numberl -> numberl NUMBER .)
+    NUMBER          reduce using rule 37 (numberl -> numberl NUMBER .)
 
 
 state 44
 
-    (30) builtinidl -> builtinidl BUILTINID .
-    ]               reduce using rule 30 (builtinidl -> builtinidl BUILTINID .)
-    BUILTINID       reduce using rule 30 (builtinidl -> builtinidl BUILTINID .)
+    (14) sev -> sev MINUS numbers .
+    MINUS           reduce using rule 14 (sev -> sev MINUS numbers .)
+    PLUS            reduce using rule 14 (sev -> sev MINUS numbers .)
+    $end            reduce using rule 14 (sev -> sev MINUS numbers .)
+    POISSON         reduce using rule 14 (sev -> sev MINUS numbers .)
+    FIXED           reduce using rule 14 (sev -> sev MINUS numbers .)
+    MIXED           reduce using rule 14 (sev -> sev MINUS numbers .)
 
 
 state 45
 
-    (32) ids -> [ idl ] .
-    NUMBER          reduce using rule 32 (ids -> [ idl ] .)
-    [               reduce using rule 32 (ids -> [ idl ] .)
+    (15) sev -> sev PLUS numbers .
+    MINUS           reduce using rule 15 (sev -> sev PLUS numbers .)
+    PLUS            reduce using rule 15 (sev -> sev PLUS numbers .)
+    $end            reduce using rule 15 (sev -> sev PLUS numbers .)
+    POISSON         reduce using rule 15 (sev -> sev PLUS numbers .)
+    FIXED           reduce using rule 15 (sev -> sev PLUS numbers .)
+    MIXED           reduce using rule 15 (sev -> sev PLUS numbers .)
 
 
 state 46
 
-    (34) idl -> idl ID .
-    ]               reduce using rule 34 (idl -> idl ID .)
-    ID              reduce using rule 34 (idl -> idl ID .)
+    (10) sev -> ids numbers numbers . weights xps
+    (18) weights -> .
+    (19) weights -> . WEIGHTS numbers
+    XPS             reduce using rule 18 (weights -> .)
+    MINUS           reduce using rule 18 (weights -> .)
+    PLUS            reduce using rule 18 (weights -> .)
+    $end            reduce using rule 18 (weights -> .)
+    POISSON         reduce using rule 18 (weights -> .)
+    FIXED           reduce using rule 18 (weights -> .)
+    MIXED           reduce using rule 18 (weights -> .)
+    WEIGHTS         shift and go to state 49
 
+    weights                        shift and go to state 58
 
 state 47
 
-    (36) numbers -> [ numberl ] .
-    TIMES           reduce using rule 36 (numbers -> [ numberl ] .)
-    PREMIUM         reduce using rule 36 (numbers -> [ numberl ] .)
-    LOSS            reduce using rule 36 (numbers -> [ numberl ] .)
-    CLAIMS          reduce using rule 36 (numbers -> [ numberl ] .)
-    CV              reduce using rule 36 (numbers -> [ numberl ] .)
-    NUMBER          reduce using rule 36 (numbers -> [ numberl ] .)
-    [               reduce using rule 36 (numbers -> [ numberl ] .)
-    WEIGHTS         reduce using rule 36 (numbers -> [ numberl ] .)
-    MINUS           reduce using rule 36 (numbers -> [ numberl ] .)
-    PLUS            reduce using rule 36 (numbers -> [ numberl ] .)
-    $end            reduce using rule 36 (numbers -> [ numberl ] .)
-    POISSON         reduce using rule 36 (numbers -> [ numberl ] .)
-    FIXED           reduce using rule 36 (numbers -> [ numberl ] .)
-    MIXED           reduce using rule 36 (numbers -> [ numberl ] .)
-    XS              reduce using rule 36 (numbers -> [ numberl ] .)
-    XPS             reduce using rule 36 (numbers -> [ numberl ] .)
-    ON              reduce using rule 36 (numbers -> [ numberl ] .)
-    LR              reduce using rule 36 (numbers -> [ numberl ] .)
+    (11) sev -> ids numbers weights .
+    MINUS           reduce using rule 11 (sev -> ids numbers weights .)
+    PLUS            reduce using rule 11 (sev -> ids numbers weights .)
+    $end            reduce using rule 11 (sev -> ids numbers weights .)
+    POISSON         reduce using rule 11 (sev -> ids numbers weights .)
+    FIXED           reduce using rule 11 (sev -> ids numbers weights .)
+    MIXED           reduce using rule 11 (sev -> ids numbers weights .)
 
 
 state 48
 
-    (38) numberl -> numberl NUMBER .
-    ]               reduce using rule 38 (numberl -> numberl NUMBER .)
-    NUMBER          reduce using rule 38 (numberl -> numberl NUMBER .)
+    (12) sev -> ids numbers CV . numbers weights
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
+    numbers                        shift and go to state 59
 
 state 49
 
-    (2) ans -> name exposures layers sev_term . freq
+    (19) weights -> WEIGHTS . numbers
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
+
+    numbers                        shift and go to state 60
+
+state 50
+
+    (13) sev -> numbers TIMES sev .
+    (14) sev -> sev . MINUS numbers
+    (15) sev -> sev . PLUS numbers
+    MINUS           reduce using rule 13 (sev -> numbers TIMES sev .)
+    PLUS            reduce using rule 13 (sev -> numbers TIMES sev .)
+    $end            reduce using rule 13 (sev -> numbers TIMES sev .)
+    POISSON         reduce using rule 13 (sev -> numbers TIMES sev .)
+    FIXED           reduce using rule 13 (sev -> numbers TIMES sev .)
+    MIXED           reduce using rule 13 (sev -> numbers TIMES sev .)
+
+
+state 51
+
+    (27) builtinids -> [ builtinidl ] .
+    MINUS           reduce using rule 27 (builtinids -> [ builtinidl ] .)
+    PLUS            reduce using rule 27 (builtinids -> [ builtinidl ] .)
+    $end            reduce using rule 27 (builtinids -> [ builtinidl ] .)
+    POISSON         reduce using rule 27 (builtinids -> [ builtinidl ] .)
+    FIXED           reduce using rule 27 (builtinids -> [ builtinidl ] .)
+    MIXED           reduce using rule 27 (builtinids -> [ builtinidl ] .)
+
+
+state 52
+
+    (29) builtinidl -> builtinidl BUILTINID .
+    ]               reduce using rule 29 (builtinidl -> builtinidl BUILTINID .)
+    BUILTINID       reduce using rule 29 (builtinidl -> builtinidl BUILTINID .)
+
+
+state 53
+
+    (31) ids -> [ idl ] .
+    NUMBER          reduce using rule 31 (ids -> [ idl ] .)
+    [               reduce using rule 31 (ids -> [ idl ] .)
+
+
+state 54
+
+    (33) idl -> idl ID .
+    ]               reduce using rule 33 (idl -> idl ID .)
+    ID              reduce using rule 33 (idl -> idl ID .)
+
+
+state 55
+
+    (2) ans -> name exposures layers SEV sev . freq
+    (14) sev -> sev . MINUS numbers
+    (15) sev -> sev . PLUS numbers
     (4) freq -> .
     (5) freq -> . POISSON
     (6) freq -> . FIXED
     (7) freq -> . MIXED ids numbers
     (8) freq -> . MIXED ids numbers numbers
+    MINUS           shift and go to state 29
+    PLUS            shift and go to state 30
     $end            reduce using rule 4 (freq -> .)
-    POISSON         shift and go to state 59
-    FIXED           shift and go to state 60
-    MIXED           shift and go to state 61
+    POISSON         shift and go to state 62
+    FIXED           shift and go to state 63
+    MIXED           shift and go to state 64
 
-    freq                           shift and go to state 58
-
-state 50
-
-    (9) sev_term -> ON . sev
-    (10) sev -> . builtinids
-    (11) sev -> . ids numbers numbers weights xps
-    (12) sev -> . ids numbers weights
-    (13) sev -> . ids numbers CV numbers weights
-    (14) sev -> . numbers TIMES sev
-    (15) sev -> . sev MINUS numbers
-    (16) sev -> . sev PLUS numbers
-    (27) builtinids -> . BUILTINID
-    (28) builtinids -> . [ builtinidl ]
-    (31) ids -> . ID
-    (32) ids -> . [ idl ]
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    BUILTINID       shift and go to state 9
-    [               shift and go to state 10
-    ID              shift and go to state 11
-    NUMBER          shift and go to state 12
-
-    sev                            shift and go to state 62
-    builtinids                     shift and go to state 6
-    ids                            shift and go to state 7
-    numbers                        shift and go to state 8
-
-state 51
-
-    (22) layers -> numbers XS . numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
-
-    numbers                        shift and go to state 63
-
-state 52
-
-    (23) exposures -> numbers PREMIUM AT . numbers
-    (24) exposures -> numbers PREMIUM AT . numbers LR
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
-
-    numbers                        shift and go to state 64
-
-state 53
-
-    (41) builtin_aggregate -> BUILTINID TIMES NUMBER .
-    $end            reduce using rule 41 (builtin_aggregate -> BUILTINID TIMES NUMBER .)
-
-
-state 54
-
-    (40) builtin_aggregate -> NUMBER TIMES BUILTINID .
-    $end            reduce using rule 40 (builtin_aggregate -> NUMBER TIMES BUILTINID .)
-
-
-state 55
-
-    (11) sev -> ids numbers numbers weights . xps
-    (17) xps -> .
-    (18) xps -> . XPS numbers numbers
-    MINUS           reduce using rule 17 (xps -> .)
-    PLUS            reduce using rule 17 (xps -> .)
-    $end            reduce using rule 17 (xps -> .)
-    POISSON         reduce using rule 17 (xps -> .)
-    FIXED           reduce using rule 17 (xps -> .)
-    MIXED           reduce using rule 17 (xps -> .)
-    XPS             shift and go to state 66
-
-    xps                            shift and go to state 65
+    freq                           shift and go to state 61
 
 state 56
 
-    (13) sev -> ids numbers CV numbers . weights
-    (19) weights -> .
-    (20) weights -> . WEIGHTS numbers
-    MINUS           reduce using rule 19 (weights -> .)
-    PLUS            reduce using rule 19 (weights -> .)
-    $end            reduce using rule 19 (weights -> .)
-    POISSON         reduce using rule 19 (weights -> .)
-    FIXED           reduce using rule 19 (weights -> .)
-    MIXED           reduce using rule 19 (weights -> .)
-    WEIGHTS         shift and go to state 41
+    (21) layers -> numbers XS numbers .
+    SEV             reduce using rule 21 (layers -> numbers XS numbers .)
 
-    weights                        shift and go to state 67
 
 state 57
 
-    (20) weights -> WEIGHTS numbers .
-    MINUS           reduce using rule 20 (weights -> WEIGHTS numbers .)
-    PLUS            reduce using rule 20 (weights -> WEIGHTS numbers .)
-    $end            reduce using rule 20 (weights -> WEIGHTS numbers .)
-    POISSON         reduce using rule 20 (weights -> WEIGHTS numbers .)
-    FIXED           reduce using rule 20 (weights -> WEIGHTS numbers .)
-    MIXED           reduce using rule 20 (weights -> WEIGHTS numbers .)
-    XPS             reduce using rule 20 (weights -> WEIGHTS numbers .)
+    (22) exposures -> numbers PREMIUM AT numbers .
+    (23) exposures -> numbers PREMIUM AT numbers . LR
+    NUMBER          reduce using rule 22 (exposures -> numbers PREMIUM AT numbers .)
+    [               reduce using rule 22 (exposures -> numbers PREMIUM AT numbers .)
+    SEV             reduce using rule 22 (exposures -> numbers PREMIUM AT numbers .)
+    LR              shift and go to state 65
 
 
 state 58
 
-    (2) ans -> name exposures layers sev_term freq .
-    $end            reduce using rule 2 (ans -> name exposures layers sev_term freq .)
+    (10) sev -> ids numbers numbers weights . xps
+    (16) xps -> .
+    (17) xps -> . XPS numbers numbers
+    MINUS           reduce using rule 16 (xps -> .)
+    PLUS            reduce using rule 16 (xps -> .)
+    $end            reduce using rule 16 (xps -> .)
+    POISSON         reduce using rule 16 (xps -> .)
+    FIXED           reduce using rule 16 (xps -> .)
+    MIXED           reduce using rule 16 (xps -> .)
+    XPS             shift and go to state 67
 
+    xps                            shift and go to state 66
 
 state 59
+
+    (12) sev -> ids numbers CV numbers . weights
+    (18) weights -> .
+    (19) weights -> . WEIGHTS numbers
+    MINUS           reduce using rule 18 (weights -> .)
+    PLUS            reduce using rule 18 (weights -> .)
+    $end            reduce using rule 18 (weights -> .)
+    POISSON         reduce using rule 18 (weights -> .)
+    FIXED           reduce using rule 18 (weights -> .)
+    MIXED           reduce using rule 18 (weights -> .)
+    WEIGHTS         shift and go to state 49
+
+    weights                        shift and go to state 68
+
+state 60
+
+    (19) weights -> WEIGHTS numbers .
+    MINUS           reduce using rule 19 (weights -> WEIGHTS numbers .)
+    PLUS            reduce using rule 19 (weights -> WEIGHTS numbers .)
+    $end            reduce using rule 19 (weights -> WEIGHTS numbers .)
+    POISSON         reduce using rule 19 (weights -> WEIGHTS numbers .)
+    FIXED           reduce using rule 19 (weights -> WEIGHTS numbers .)
+    MIXED           reduce using rule 19 (weights -> WEIGHTS numbers .)
+    XPS             reduce using rule 19 (weights -> WEIGHTS numbers .)
+
+
+state 61
+
+    (2) ans -> name exposures layers SEV sev freq .
+    $end            reduce using rule 2 (ans -> name exposures layers SEV sev freq .)
+
+
+state 62
 
     (5) freq -> POISSON .
     $end            reduce using rule 5 (freq -> POISSON .)
 
 
-state 60
+state 63
 
     (6) freq -> FIXED .
     $end            reduce using rule 6 (freq -> FIXED .)
 
 
-state 61
+state 64
 
     (7) freq -> MIXED . ids numbers
     (8) freq -> MIXED . ids numbers numbers
-    (31) ids -> . ID
-    (32) ids -> . [ idl ]
-    ID              shift and go to state 11
-    [               shift and go to state 69
+    (30) ids -> . ID
+    (31) ids -> . [ idl ]
+    ID              shift and go to state 18
+    [               shift and go to state 70
 
-    ids                            shift and go to state 68
-
-state 62
-
-    (9) sev_term -> ON sev .
-    (15) sev -> sev . MINUS numbers
-    (16) sev -> sev . PLUS numbers
-    POISSON         reduce using rule 9 (sev_term -> ON sev .)
-    FIXED           reduce using rule 9 (sev_term -> ON sev .)
-    MIXED           reduce using rule 9 (sev_term -> ON sev .)
-    $end            reduce using rule 9 (sev_term -> ON sev .)
-    MINUS           shift and go to state 19
-    PLUS            shift and go to state 20
-
-
-state 63
-
-    (22) layers -> numbers XS numbers .
-    ON              reduce using rule 22 (layers -> numbers XS numbers .)
-
-
-state 64
-
-    (23) exposures -> numbers PREMIUM AT numbers .
-    (24) exposures -> numbers PREMIUM AT numbers . LR
-    NUMBER          reduce using rule 23 (exposures -> numbers PREMIUM AT numbers .)
-    [               reduce using rule 23 (exposures -> numbers PREMIUM AT numbers .)
-    ON              reduce using rule 23 (exposures -> numbers PREMIUM AT numbers .)
-    LR              shift and go to state 70
-
+    ids                            shift and go to state 69
 
 state 65
 
-    (11) sev -> ids numbers numbers weights xps .
-    MINUS           reduce using rule 11 (sev -> ids numbers numbers weights xps .)
-    PLUS            reduce using rule 11 (sev -> ids numbers numbers weights xps .)
-    $end            reduce using rule 11 (sev -> ids numbers numbers weights xps .)
-    POISSON         reduce using rule 11 (sev -> ids numbers numbers weights xps .)
-    FIXED           reduce using rule 11 (sev -> ids numbers numbers weights xps .)
-    MIXED           reduce using rule 11 (sev -> ids numbers numbers weights xps .)
+    (23) exposures -> numbers PREMIUM AT numbers LR .
+    NUMBER          reduce using rule 23 (exposures -> numbers PREMIUM AT numbers LR .)
+    [               reduce using rule 23 (exposures -> numbers PREMIUM AT numbers LR .)
+    SEV             reduce using rule 23 (exposures -> numbers PREMIUM AT numbers LR .)
 
 
 state 66
 
-    (18) xps -> XPS . numbers numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
+    (10) sev -> ids numbers numbers weights xps .
+    MINUS           reduce using rule 10 (sev -> ids numbers numbers weights xps .)
+    PLUS            reduce using rule 10 (sev -> ids numbers numbers weights xps .)
+    $end            reduce using rule 10 (sev -> ids numbers numbers weights xps .)
+    POISSON         reduce using rule 10 (sev -> ids numbers numbers weights xps .)
+    FIXED           reduce using rule 10 (sev -> ids numbers numbers weights xps .)
+    MIXED           reduce using rule 10 (sev -> ids numbers numbers weights xps .)
 
-    numbers                        shift and go to state 71
 
 state 67
 
-    (13) sev -> ids numbers CV numbers weights .
-    MINUS           reduce using rule 13 (sev -> ids numbers CV numbers weights .)
-    PLUS            reduce using rule 13 (sev -> ids numbers CV numbers weights .)
-    $end            reduce using rule 13 (sev -> ids numbers CV numbers weights .)
-    POISSON         reduce using rule 13 (sev -> ids numbers CV numbers weights .)
-    FIXED           reduce using rule 13 (sev -> ids numbers CV numbers weights .)
-    MIXED           reduce using rule 13 (sev -> ids numbers CV numbers weights .)
+    (17) xps -> XPS . numbers numbers
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
+    numbers                        shift and go to state 71
 
 state 68
 
-    (7) freq -> MIXED ids . numbers
-    (8) freq -> MIXED ids . numbers numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
+    (12) sev -> ids numbers CV numbers weights .
+    MINUS           reduce using rule 12 (sev -> ids numbers CV numbers weights .)
+    PLUS            reduce using rule 12 (sev -> ids numbers CV numbers weights .)
+    $end            reduce using rule 12 (sev -> ids numbers CV numbers weights .)
+    POISSON         reduce using rule 12 (sev -> ids numbers CV numbers weights .)
+    FIXED           reduce using rule 12 (sev -> ids numbers CV numbers weights .)
+    MIXED           reduce using rule 12 (sev -> ids numbers CV numbers weights .)
 
-    numbers                        shift and go to state 72
 
 state 69
 
-    (32) ids -> [ . idl ]
-    (33) idl -> . ID
-    (34) idl -> . idl ID
-    ID              shift and go to state 27
+    (7) freq -> MIXED ids . numbers
+    (8) freq -> MIXED ids . numbers numbers
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
-    idl                            shift and go to state 24
+    numbers                        shift and go to state 72
 
 state 70
 
-    (24) exposures -> numbers PREMIUM AT numbers LR .
-    NUMBER          reduce using rule 24 (exposures -> numbers PREMIUM AT numbers LR .)
-    [               reduce using rule 24 (exposures -> numbers PREMIUM AT numbers LR .)
-    ON              reduce using rule 24 (exposures -> numbers PREMIUM AT numbers LR .)
+    (31) ids -> [ . idl ]
+    (32) idl -> . ID
+    (33) idl -> . idl ID
+    ID              shift and go to state 36
 
+    idl                            shift and go to state 34
 
 state 71
 
-    (18) xps -> XPS numbers . numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
+    (17) xps -> XPS numbers . numbers
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
     numbers                        shift and go to state 73
 
@@ -872,23 +867,23 @@ state 72
 
     (7) freq -> MIXED ids numbers .
     (8) freq -> MIXED ids numbers . numbers
-    (35) numbers -> . NUMBER
-    (36) numbers -> . [ numberl ]
+    (34) numbers -> . NUMBER
+    (35) numbers -> . [ numberl ]
     $end            reduce using rule 7 (freq -> MIXED ids numbers .)
-    NUMBER          shift and go to state 12
-    [               shift and go to state 18
+    NUMBER          shift and go to state 19
+    [               shift and go to state 11
 
     numbers                        shift and go to state 74
 
 state 73
 
-    (18) xps -> XPS numbers numbers .
-    MINUS           reduce using rule 18 (xps -> XPS numbers numbers .)
-    PLUS            reduce using rule 18 (xps -> XPS numbers numbers .)
-    $end            reduce using rule 18 (xps -> XPS numbers numbers .)
-    POISSON         reduce using rule 18 (xps -> XPS numbers numbers .)
-    FIXED           reduce using rule 18 (xps -> XPS numbers numbers .)
-    MIXED           reduce using rule 18 (xps -> XPS numbers numbers .)
+    (17) xps -> XPS numbers numbers .
+    MINUS           reduce using rule 17 (xps -> XPS numbers numbers .)
+    PLUS            reduce using rule 17 (xps -> XPS numbers numbers .)
+    $end            reduce using rule 17 (xps -> XPS numbers numbers .)
+    POISSON         reduce using rule 17 (xps -> XPS numbers numbers .)
+    FIXED           reduce using rule 17 (xps -> XPS numbers numbers .)
+    MIXED           reduce using rule 17 (xps -> XPS numbers numbers .)
 
 
 state 74
